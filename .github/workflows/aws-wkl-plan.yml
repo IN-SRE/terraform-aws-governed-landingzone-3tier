@@ -135,9 +135,10 @@ jobs:
         if: github.event_name == 'pull_request'
         with:
           script: |
+            const plan = ${{ toJSON(steps.plan.outputs.stdout) }}.slice(-60000);
             const output = `#### Terraform Plan: ${{ env.ENV_NAME }} 
             \`\`\`
-            ${process.env.PLAN}
+            ${plan}
             \`\`\``;
             github.rest.issues.createComment({
               issue_number: context.issue.number,
@@ -145,8 +146,6 @@ jobs:
               repo: context.repo.repo,
               body: output
             })
-        env:
-          PLAN: "${{ steps.plan.outputs.stdout }}"
     
 
     
