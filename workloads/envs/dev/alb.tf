@@ -72,7 +72,6 @@ module "alb" {
       healthy_threshold     = 3
       unhealthy_threshold   = 3
       health_check_timeout  = 6
-      protocol              = "HTTP"
       health_check_matcher  = "200-399"
       # End of health_check Block
       tags = local.common_tags # Target Group Tags 
