@@ -210,7 +210,7 @@ variable "cdn_minimum_protocol_version" {
 
 ##### Vault variables ######
 variable "vault_address" {
-  description = "HashiCorp Vault URL"
+  description = "Hashicorp Vault URL"
   type        = string
   default     = "http://localhost:8200"
 }
