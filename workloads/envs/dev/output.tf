@@ -22,3 +22,7 @@ output "domainname" {
 output "autoscaling_group_name" {
   value = module.private_ec2.autoscaling_group_name
 }
+output "drift_topic_arn" {
+  description = "Stored as the DRIFT_SNS_TOPIC_ARN repository secret"
+  value       = aws_sns_topic.drift_alerts.arn
+}

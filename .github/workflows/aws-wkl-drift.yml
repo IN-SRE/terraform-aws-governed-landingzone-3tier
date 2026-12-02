@@ -1,0 +1,67 @@
+name: "Workload CI - Drift Detection"
+
+on:
+  schedule:
+    - cron: '0 6 * * 0' # Runs every Sunday at 6 AM UTC
+  workflow_dispatch:
+
+# REQUIRED for OIDC authentication
+permissions:
+  id-token: write   # Required for requesting the JWT
+  contents: read    # Required for actions/checkout
+
+jobs:
+  drift:
+    name: Drift check dev
+    runs-on: ubuntu-latest
+
+    env:
+      ENV_NAME: dev
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 0. Authenticate to AWS using OIDC
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Terraform install
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.13.5
+
+      # 1. Initialize with backend-config for the specific environment
+      - name: Terraform Init
+        working-directory: workloads/envs/${{ env.ENV_NAME }}
+        run: |
+          terraform init \
+            -backend-config="backend.config" \
+            -backend-config="key=workloads/${{ env.ENV_NAME }}/terraform.tfstate"
+
+      # 2. Drift check: exit 0 = no drift, 1 = error, 2 = drift found
+      - name: Terraform Plan (drift check)
+        id: plan
+        working-directory: workloads/envs/${{ env.ENV_NAME }}
+        run: |
+          set +e
+          terraform plan -detailed-exitcode -no-color \
+            -var-file="${{ env.ENV_NAME }}.tfvars"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      # 3. Publish to SNS only when drift is found
+      - name: Alert on drift
+        if: steps.plan.outputs.code == '2'
+        run: |
+          aws sns publish \
+            --topic-arn "${{ secrets.DRIFT_SNS_TOPIC_ARN }}" \
+            --subject "Terraform drift detected" \
+            --message "Drift found in ${{ env.ENV_NAME }}. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      # 4. Fail the job if the plan itself errored
+      - name: Fail on plan error
+        if: steps.plan.outputs.code == '1'
+        run: exit 1
