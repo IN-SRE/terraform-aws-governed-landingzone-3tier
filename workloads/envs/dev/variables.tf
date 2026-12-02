@@ -98,12 +98,6 @@ variable "ingress_public_cidr" {
   type        = string
 }
 
-variable "egress_public_cidr" {
-  description = "it is for public cidr block for egress rule"
-  default     = "0.0.0.0/0"
-  type        = string
-}
-
 
 
 
