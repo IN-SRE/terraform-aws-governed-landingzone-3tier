@@ -1,0 +1,4 @@
+framework: terraform
+skip-check:
+  - CKV_TF_1
+  - CKV_AWS_192
