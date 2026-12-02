@@ -10,7 +10,7 @@ resource "aws_sns_topic_subscription" "drift_email" {
 
 resource "aws_iam_role_policy" "allow_drift_publish" {
   name = "allow-drift-sns-publish"
-  role = "Workload"
+  role = "Workloadaws"
 
   policy = jsonencode({
     Version = "2012-10-17"
