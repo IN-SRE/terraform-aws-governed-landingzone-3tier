@@ -104,10 +104,10 @@ module "db_sg" {
   } }
 
   egress_rules = {
-    
+
     "allow_all" = {
       ip_protocol = "-1"
       cidr_ipv4   = var.cidr
-    } }
-  
- }
+  } }
+
+}
