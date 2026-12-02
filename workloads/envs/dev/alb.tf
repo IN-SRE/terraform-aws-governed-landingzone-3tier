@@ -1,5 +1,5 @@
 module "alb" {
-  source = "git::https://github.com/IN-SRE/terraform-aws-infrastructure-modules.git//tf-aws-alb?ref=alb-v1.0.0"
+  source = "git::https://github.com/IN-SRE/terraform-aws-infrastructure-modules.git//tf-aws-alb?ref=alb-v1.0.1"
 
 
   name                       = "${local.name}-alb"
