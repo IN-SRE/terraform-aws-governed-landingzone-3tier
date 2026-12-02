@@ -104,10 +104,10 @@ module "db_sg" {
   } }
 
   egress_rules = {
-    for_each = { for k, c in var.egress_private_cidr : k => c }
+    
     "allow_all" = {
       ip_protocol = "-1"
-      cidr_ipv4   = each.value
-    }
-  }
-} 
+      cidr_ipv4   = var.cidr
+    } }
+  
+ }
