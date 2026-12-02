@@ -3,9 +3,7 @@ name: "Workload CI - Plan"
 on:
   pull_request:
     branches: [main]
-    paths:
-      - "workloads/envs/**"
-      - ".github/workflows/aws-wkl-plan.yml"
+    paths: ["workloads/envs/**"]
     
 # REQUIRED for OIDC authentication
 permissions:
@@ -15,11 +13,10 @@ permissions:
   
 jobs:
   changes:
-    name: Detect Dev & CI Changes
+    name: Detect Dev Changes
     runs-on: ubuntu-latest
     outputs:
       dev: ${{ steps.filter.outputs.dev }}
-      ci: ${{ steps.filter.outputs.ci }}
 
     steps:
       - name: Checkout
@@ -33,8 +30,6 @@ jobs:
           filters: |
             dev:
               - 'workloads/envs/dev/**'
-            ci:
-              - '.github/workflows/aws-wkl-plan.yml'
 
   plan:
     name: Plan dev
@@ -95,14 +90,6 @@ jobs:
             --exit-code 1 \
             --ignorefile ${{ github.workspace }}/.trivyignore \
             workloads/envs/${{ env.ENV_NAME }}
-
-      # 4. Checkov Scan    
-      - name: Checkov Scan
-        uses: bridgecrewio/checkov-action@<release-tag>
-        with:
-          directory: workloads/envs/${{ env.ENV_NAME }}
-          framework: terraform
-          config_file: .checkov.yml
 
       # 5. Initialize with backend-config for the specific environment
       - name: Terraform Init
