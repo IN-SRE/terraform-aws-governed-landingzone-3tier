@@ -91,6 +91,14 @@ jobs:
             --ignorefile ${{ github.workspace }}/.trivyignore \
             workloads/envs/${{ env.ENV_NAME }}
 
+      # 4. Checkov Scan    
+      - name: Checkov Scan for Terraform
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: workloads/envs/${{ env.ENV_NAME }}
+          framework: terraform
+          config_file: .checkov.yml
+
       # 5. Initialize with backend-config for the specific environment
       - name: Terraform Init
         working-directory: workloads/envs/${{ env.ENV_NAME }}
