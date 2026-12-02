@@ -86,8 +86,8 @@ variable "key_name" {
 
 variable "egress_private_cidr" {
   description = "it is for private cidr block for egress rule"
-  default     = "0.0.0.0/0"
-  type        = string
+  default     = ["10.1.3.0/24", "10.1.4.0/24"]
+  type        = list(string)
 }
 
 
