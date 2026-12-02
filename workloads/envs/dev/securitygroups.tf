@@ -82,7 +82,7 @@ module "alb_sg" {
 
   egress_rules = {
     "allow_all" = {
-      ip_protocol = "-1"
+      ip_protocol                  = "-1"
       referenced_security_group_id = module.alb_sg.security_group_id
     }
   }
