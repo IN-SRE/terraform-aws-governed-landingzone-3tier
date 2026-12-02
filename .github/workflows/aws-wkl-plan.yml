@@ -79,14 +79,17 @@ jobs:
         run: tflint --recursive
       
       # 3. Trivy IaC Scan
+      - name: Install Trivy
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+
       - name: Trivy IaC Scan
-        uses: aquasecurity/trivy-action@v0.28.0
-        with:
-          scan-type: config
-          scan-ref: workloads/envs/${{ env.ENV_NAME }}
-          severity: HIGH,CRITICAL
-          exit-code: '1'
-          trivyignores: ${{ github.workspace }}/.trivyignore
+        run: |
+          trivy config \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --ignorefile ${{ github.workspace }}/.trivyignore \
+            workloads/envs/${{ env.ENV_NAME }}
 
       # 5. Initialize with backend-config for the specific environment
       - name: Terraform Init
