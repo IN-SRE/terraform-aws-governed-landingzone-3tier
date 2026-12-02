@@ -33,6 +33,7 @@ jobs:
         uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: 1.13.5
+          terraform_wrapper: false
 
       # 1. Initialize with backend-config for the specific environment
       - name: Terraform Init
@@ -42,7 +43,7 @@ jobs:
             -backend-config="backend.config" \
             -backend-config="key=workloads/${{ env.ENV_NAME }}/terraform.tfstate"
 
-      # 2. Drift check: exit 0 = no drift, 1 = error, 2 = drift found
+      # 2. Drift check
       - name: Terraform Plan (drift check)
         id: plan
         working-directory: workloads/envs/${{ env.ENV_NAME }}
