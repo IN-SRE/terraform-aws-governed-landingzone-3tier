@@ -83,23 +83,8 @@ variable "key_name" {
 
 ####### security group variables ######
 
-
-variable "egress_private_cidr" {
-  description = "it is for private cidr block for egress rule"
-  default     = "0.0.0.0/0"
-  type        = string
-}
-
-
-
 variable "ingress_public_cidr" {
   description = "it is for public cidr block for ingress rule"
-  default     = "0.0.0.0/0"
-  type        = string
-}
-
-variable "egress_public_cidr" {
-  description = "it is for public cidr block for egress rule"
   default     = "0.0.0.0/0"
   type        = string
 }

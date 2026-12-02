@@ -25,7 +25,7 @@ module "private_sg" {
   egress_rules = {
     "allow_all" = {
       ip_protocol = "-1"
-      cidr_ipv4   = var.egress_private_cidr
+      cidr_ipv4   = var.cidr
     }
   }
 }
@@ -51,7 +51,7 @@ module "public_sg" {
   egress_rules = {
     "allow_all" = {
       ip_protocol = "-1"
-      cidr_ipv4   = var.egress_public_cidr
+      cidr_ipv4   = var.cidr
     }
   }
 }
@@ -82,8 +82,8 @@ module "alb_sg" {
 
   egress_rules = {
     "allow_all" = {
-      ip_protocol = "-1"
-      cidr_ipv4   = var.egress_public_cidr
+      ip_protocol                  = "-1"
+      referenced_security_group_id = module.alb_sg.security_group_id
     }
   }
 }
@@ -104,9 +104,10 @@ module "db_sg" {
   } }
 
   egress_rules = {
+
     "allow_all" = {
       ip_protocol = "-1"
-      cidr_ipv4   = var.egress_public_cidr
-    }
-  }
-} 
+      cidr_ipv4   = var.cidr
+  } }
+
+}
