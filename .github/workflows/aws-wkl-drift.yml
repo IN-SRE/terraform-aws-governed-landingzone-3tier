@@ -49,8 +49,10 @@ jobs:
         run: |
           set +e
           terraform plan -detailed-exitcode -no-color \
-            -var-file="${{ env.ENV_NAME }}.tfvars"
-          echo "code=$?" >> "$GITHUB_OUTPUT"
+          -var-file="${{ env.ENV_NAME }}.tfvars"
+          code=$?
+          echo "Plan exit code: $code"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
 
       # 3. Publish to SNS only when drift is found
       - name: Alert on drift

@@ -92,8 +92,8 @@ jobs:
             workloads/envs/${{ env.ENV_NAME }}
 
       # 4. Checkov Scan    
-      - name: Checkov Scan
-        uses: bridgecrewio/checkov-action@<release-tag>
+      - name: Checkov Scan for Terraform
+        uses: bridgecrewio/checkov-action@v12
         with:
           directory: workloads/envs/${{ env.ENV_NAME }}
           framework: terraform
