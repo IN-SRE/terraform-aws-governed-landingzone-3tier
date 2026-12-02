@@ -15,10 +15,11 @@ permissions:
   
 jobs:
   changes:
-    name: Detect Dev Changes
+    name: Detect Dev & CI Changes
     runs-on: ubuntu-latest
     outputs:
       dev: ${{ steps.filter.outputs.dev }}
+      ci: ${{ steps.filter.outputs.ci }}
 
     steps:
       - name: Checkout
@@ -32,6 +33,8 @@ jobs:
           filters: |
             dev:
               - 'workloads/envs/dev/**'
+            ci:
+              - '.github/workflows/aws-wkl-plan.yml'
 
   plan:
     name: Plan dev
