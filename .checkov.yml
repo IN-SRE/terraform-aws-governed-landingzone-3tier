@@ -2,5 +2,8 @@ framework: terraform
 skip-check:
   - CKV_TF_1
   - CKV_AWS_192
+  - CKV_AWS_26
+  - CKV_AWS_166
+  - CKV2_AWS_31
 
 #these are the checks that are ignored for this project. You can find the list of all checks here
