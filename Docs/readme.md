@@ -1,14 +1,3 @@
-
-
-
-• 3. Architectural Trade-offs (Engineering Judgment): 3–4 blunt bullets explaining why you chose each design over alternatives (e.g., EC2/ASG over EKS to avoid control-plane cost/overhead, single NAT Gateway for sandbox FinOps vs. Multi-AZ NAT in prod, SSM Session Manager over bastion hosts).
-• 4. Zero-Trust Security & CI/CD Guardrails: Keyless GitHub Actions OIDC authentication (no static AWS keys), Security Group chaining (ALB → App → DB with no 0.0.0.0/0 internal rules), KMS/Secrets Manager encryption, S3 remote state locking, and automated PR plan + tfsec gates.
-• 5. Honest Production Gaps & Limitations: Explicitly stating what was scoped out to control personal AWS sandbox costs (e.g., no AWS WAF, single NAT Gateway egress, no Route53/ACM custom domain, basic CloudWatch metrics instead of centralized alerting) and what would be added for enterprise production.
-
-
-
-
-
 ## Business Context
 
 Built for a global bank running payment workloads on AWS, where regulators demand evidence, security demands isolation, and delivery teams still need to ship fast. This platform delivers all three through code: reduced blast radius, least privilege and a full audit trail on every change.
@@ -26,9 +15,31 @@ Built for a global bank running payment workloads on AWS, where regulators deman
 
 
 
-• 2. Architecture & Blast Radius Isolation: Visual diagram clearly marking trust boundaries (Public ALB subnets vs. Private App ASG & Isolated RDS subnets across Multi-AZ), eu-central-1 residency, separate dev/prod state isolation, and zero-downtime ASG rolling updates.
+## Architecture 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Blast Radius Isolation: Visual diagram clearly marking trust boundaries (Public ALB subnets vs. Private App ASG & Isolated RDS subnets across Multi-AZ), eu-central-1 residency, separate dev/prod state isolation, and zero-downtime ASG rolling updates.
+
+• 3. Architectural Trade-offs (Engineering Judgment): 3–4 blunt bullets explaining why you chose each design over alternatives (e.g., EC2/ASG over EKS to avoid control-plane cost/overhead, single NAT Gateway for sandbox FinOps vs. Multi-AZ NAT in prod, SSM Session Manager over bastion hosts).
+• 4. Zero-Trust Security & CI/CD Guardrails: Keyless GitHub Actions OIDC authentication (no static AWS keys), Security Group chaining (ALB → App → DB with no 0.0.0.0/0 internal rules), KMS/Secrets Manager encryption, S3 remote state locking, and automated PR plan + tfsec gates.
+• 5. Honest Production Gaps & Limitations: Explicitly stating what was scoped out to control personal AWS sandbox costs (e.g., no AWS WAF, single NAT Gateway egress, no Route53/ACM custom domain, basic CloudWatch metrics instead of centralized alerting) and what would be added for enterprise production.
 
 
 
