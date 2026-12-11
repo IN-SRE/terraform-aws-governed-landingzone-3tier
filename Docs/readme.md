@@ -17,25 +17,19 @@ Built for a global bank running payment workloads on AWS, where regulators deman
 
 ## Architecture 
 
+**Network & Trust Boundaries**
+<img width="1971" height="2110" alt="diagram-4" src="https://github.com/user-attachments/assets/80e43430-060a-4723-9f44-6e4d78fe326c" />
+
+
+**Transaction & Encryption Flow**
+<img width="3083" height="1236" alt="diagram-2" src="https://github.com/user-attachments/assets/2726e5c2-49ac-4343-8a0b-b23518ac5524" />
+
+
+**Zero-Trust CI/CD Pipeline**
+<img width="4449" height="772" alt="diagram" src="https://github.com/user-attachments/assets/c4f71ef9-0ee0-40a9-b2f9-81713eb99594" />
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Blast Radius Isolation: Visual diagram clearly marking trust boundaries (Public ALB subnets vs. Private App ASG & Isolated RDS subnets across Multi-AZ), eu-central-1 residency, separate dev/prod state isolation, and zero-downtime ASG rolling updates.
 
 • 3. Architectural Trade-offs (Engineering Judgment): 3–4 blunt bullets explaining why you chose each design over alternatives (e.g., EC2/ASG over EKS to avoid control-plane cost/overhead, single NAT Gateway for sandbox FinOps vs. Multi-AZ NAT in prod, SSM Session Manager over bastion hosts).
 • 4. Zero-Trust Security & CI/CD Guardrails: Keyless GitHub Actions OIDC authentication (no static AWS keys), Security Group chaining (ALB → App → DB with no 0.0.0.0/0 internal rules), KMS/Secrets Manager encryption, S3 remote state locking, and automated PR plan + tfsec gates.
