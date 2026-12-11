@@ -18,7 +18,7 @@ Built for a global bank running payment workloads on AWS, where regulators deman
 ## Architecture 
 
 **Network & Trust Boundaries**
-<img width="1971" height="2110" alt="diagram-4" src="https://github.com/user-attachments/assets/80e43430-060a-4723-9f44-6e4d78fe326c" />
+<img width="100%" alt="Network and Trust Boundaries" src="https://github.com/user-attachments/assets/80e43430-060a-4723-9f44-6e4d78fe326c" />
 
 
 **Transaction & Encryption Flow**
